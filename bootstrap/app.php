@@ -15,5 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->shouldRenderJsonWhen(
+            function (Request $request, Throwable $e): bool {
+                return $request->is('api/*') || $request->expectsJson();
+            }
+        );
     })->create();
