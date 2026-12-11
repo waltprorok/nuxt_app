@@ -116,7 +116,7 @@ laravel-nuxt-blog/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/laravel-nuxt-blog.git
+git clone https://github.com/YOUR_USERNAME/nuxt_app.git
 cd laravel-nuxt-blog
 ```
 
