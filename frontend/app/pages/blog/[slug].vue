@@ -155,6 +155,12 @@ useSeoMeta({
                 :content="post.body ?? ''"
             />
 
+            <CommentsCommentSection
+                :key="post.slug"
+                :slug="post.slug"
+                :allow-comments="post.allow_comments"
+            />
+
             <USeparator class="my-10" />
 
             <!-- Article Footer -->
