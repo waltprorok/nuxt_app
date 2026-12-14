@@ -22,10 +22,7 @@ Route::get('/categories', [CategoryController::class, 'index'])->name('api.categ
 Route::get('/tags', [TagController::class, 'index'])->name('api.tags.index');
 
 // Public Comments
-Route::get(
-    '/posts/{post:slug}/comments',
-    [CommentController::class, 'index']
-)->name('api.comments.index');
+Route::get('/posts/{post:slug}/comments', [CommentController::class, 'index'])->name('api.comments.index');
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
@@ -38,9 +35,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
 
         Route::apiResource('my-posts', MyPostController::class)
-            ->parameters([
-                'my-posts' => 'post',
-            ])
+            ->parameters(['my-posts' => 'post',])
             ->names([
                 'index' => 'api.my-posts.index',
                 'store' => 'api.my-posts.store',
@@ -50,45 +45,22 @@ Route::middleware('auth:sanctum')->group(function () {
             ]);
 
         // Create Comment
-        Route::post(
-            '/posts/{post:slug}/comments',
-            [CommentController::class, 'store']
-        )
+        Route::post('/posts/{post:slug}/comments', [CommentController::class, 'store'])
             ->middleware('throttle:10,1')
             ->name('api.comments.store');
 
         // Update Comment
-        Route::put('/comments/{comment}',
-            [CommentController::class, 'update']
-        )->name('api.comments.update');
+        Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('api.comments.update');
 
         // Delete Comment
-        Route::delete(
-            '/comments/{comment}',
-            [CommentController::class, 'destroy']
-        )->name('api.comments.destroy');
+        Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('api.comments.destroy');
     });
 
     // Favorites
-    Route::get(
-        '/favorites',
-        [FavoriteController::class, 'index']
-    )->name('api.favorites.index');
-
-    Route::get(
-        '/favorites/{post}',
-        [FavoriteController::class, 'show']
-    )->name('api.favorites.show');
-
-    Route::post(
-        '/favorites/{post}',
-        [FavoriteController::class, 'store']
-    )->name('api.favorites.store');
-
-    Route::delete(
-        '/favorites/{post}',
-        [FavoriteController::class, 'destroy']
-    )->name('api.favorites.destroy');
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('api.favorites.index');
+    Route::get('/favorites/{post}', [FavoriteController::class, 'show'])->name('api.favorites.show');
+    Route::post('/favorites/{post}', [FavoriteController::class, 'store'])->name('api.favorites.store');
+    Route::delete('/favorites/{post}', [FavoriteController::class, 'destroy'])->name('api.favorites.destroy');
 });
 
 // Test Route
