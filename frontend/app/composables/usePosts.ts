@@ -15,7 +15,19 @@ export function usePosts() {
         )
     }
 
+    const getPost = (slug: string) => {
+        return useFetch<{ data: Post }>(
+            `${config.public.apiBase}/api/posts/${encodeURIComponent(slug)}`,
+            {
+                headers: {
+                    Accept: 'application/json'
+                }
+            }
+        )
+    }
+
     return {
-        getPosts
+        getPosts,
+        getPost
     }
 }
