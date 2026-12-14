@@ -16,6 +16,14 @@ onMounted(async () => {
                     Home
                 </NuxtLink>
 
+                <NuxtLink
+                    to="/blog"
+                    class="text-sm font-medium hover:text-primary transition-colors"
+                    active-class="text-primary"
+                >
+                    Blog
+                </NuxtLink>
+
                 <template v-if="user">
                     <NuxtLink to="/dashboard">
                         Dashboard

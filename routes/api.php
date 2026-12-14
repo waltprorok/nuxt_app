@@ -12,18 +12,11 @@ Route::middleware('throttle:6,1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
-// Public Blog Routes
-Route::get('/posts', [PostController::class, 'index'])
-    ->name('api.posts.index');
-
-Route::get('/posts/{slug}', [PostController::class, 'show'])
-    ->name('api.posts.show');
-
-Route::get('/categories', [CategoryController::class, 'index'])
-    ->name('api.categories.index');
-
-Route::get('/tags', [TagController::class, 'index'])
-    ->name('api.tags.index');
+// Public Routes
+Route::get('/posts', [PostController::class, 'index'])->name('api.posts.index');
+Route::get('/posts/{slug}', [PostController::class, 'show'])->name('api.posts.show');
+Route::get('/categories', [CategoryController::class, 'index'])->name('api.categories.index');
+Route::get('/tags', [TagController::class, 'index'])->name('api.tags.index');
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
