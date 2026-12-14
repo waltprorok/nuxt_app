@@ -21,3 +21,11 @@ export interface Post {
     created_at: string
     updated_at: string
 }
+
+export interface PostFilters {
+    search?: string
+    category?: string
+    tag?: string
+    page?: number
+    per_page?: number
+}

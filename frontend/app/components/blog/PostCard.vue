@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Post } from '~/types/post'
+import type {Post} from '~/types/post'
 
 defineProps<{
     post: Post
@@ -37,12 +37,31 @@ function formatDate(date: string | null): string {
         </div>
 
         <!-- Title -->
-        <NuxtLink :to="`/blog/${post.slug}`">
-            <h2 class="text-xl font-semibold text-highlighted
-                       hover:text-primary transition-colors mb-3">
-                {{ post.title }}
-            </h2>
-        </NuxtLink>
+        <div class="flex flex-wrap gap-2">
+
+            <NuxtLink
+                v-for="tag in post.tags"
+                :key="tag.id"
+                :to="{
+            path: '/blog',
+            query: {
+                tag: tag.slug
+            }
+        }"
+            >
+
+                <UBadge
+                    color="neutral"
+                    variant="outline"
+                    class="cursor-pointer hover:text-primary
+                   transition-colors"
+                >
+                    {{ tag.name }}
+                </UBadge>
+
+            </NuxtLink>
+
+        </div>
 
         <!-- Excerpt -->
         <p class="text-sm text-muted leading-relaxed mb-5">
@@ -77,7 +96,7 @@ function formatDate(date: string | null): string {
                 </div>
 
                 <div class="flex items-center gap-1 text-muted text-sm">
-                    <UIcon name="i-lucide-message-circle" />
+                    <UIcon name="i-lucide-message-circle"/>
 
                     {{ post.comments_count }}
                 </div>

@@ -1,13 +1,17 @@
-import type { Post } from '~/types/post'
+import type { MaybeRefOrGetter } from 'vue'
+import type { Post, PostFilters } from '~/types/post'
 import type { PaginatedResponse } from '~/types/pagination'
 
 export function usePosts() {
     const config = useRuntimeConfig()
 
-    const getPosts = () => {
+    const getPosts = (
+        filters: MaybeRefOrGetter<PostFilters> = {}
+    ) => {
         return useFetch<PaginatedResponse<Post>>(
             `${config.public.apiBase}/api/posts`,
             {
+                query: computed(() => toValue(filters)),
                 headers: {
                     Accept: 'application/json'
                 }
