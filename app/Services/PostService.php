@@ -47,13 +47,11 @@ class PostService
             $attributes = Arr::except($data, ['tag_ids']);
 
             $attributes['published_at'] = match ($data['status']) {
-                PostStatus::Published->value =>
-                    $post->published_at ?? now(),
+                PostStatus::Published->value => $post->published_at ?? now(),
 
                 PostStatus::Draft->value => null,
 
-                PostStatus::Archived->value =>
-                $post->published_at,
+                PostStatus::Archived->value => $post->published_at,
 
                 default => $post->published_at,
             };
@@ -92,9 +90,9 @@ class PostService
         $counter = 2;
 
         while (
-        Post::withTrashed()
-            ->where('slug', $slug)
-            ->exists()
+            Post::withTrashed()
+                ->where('slug', $slug)
+                ->exists()
         ) {
             $slug = "{$baseSlug}-{$counter}";
 

@@ -21,9 +21,7 @@ class MyPostController extends Controller
 {
     public function __construct(
         private readonly PostService $postService
-    )
-    {
-    }
+    ) {}
 
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -43,15 +41,15 @@ class MyPostController extends Controller
                 'tags',
             ])
             ->withCount([
-                'comments' => fn(Builder $query) => $query->published(),
+                'comments' => fn (Builder $query) => $query->published(),
             ])
             ->when(
                 $validated['search'] ?? null,
-                fn(Builder $query, string $search) => $query->where('title', 'like', "%{$search}%")
+                fn (Builder $query, string $search) => $query->where('title', 'like', "%{$search}%")
             )
             ->when(
                 $validated['status'] ?? null,
-                fn(Builder $query, string $status) => $query->where('status', $status)
+                fn (Builder $query, string $status) => $query->where('status', $status)
             )
             ->latest('updated_at')
             ->orderByDesc('id')
@@ -84,7 +82,7 @@ class MyPostController extends Controller
         ]);
 
         $post->loadCount([
-            'comments' => fn(Builder $query) => $query->published(),
+            'comments' => fn (Builder $query) => $query->published(),
         ]);
 
         return new MyPostResource($post);
@@ -92,9 +90,8 @@ class MyPostController extends Controller
 
     public function update(
         UpdatePostRequest $request,
-        Post              $post
-    ): MyPostResource
-    {
+        Post $post
+    ): MyPostResource {
         $post = $this->postService->update(
             $post,
             $request->validated()

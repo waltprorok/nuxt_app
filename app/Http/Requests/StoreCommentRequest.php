@@ -46,8 +46,7 @@ class StoreCommentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'parent_id.exists' =>
-                'You cannot reply to this comment.',
+            'parent_id.exists' => 'You cannot reply to this comment.',
         ];
     }
 }

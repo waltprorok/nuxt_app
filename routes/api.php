@@ -2,8 +2,9 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
-use App\Http\Controllers\Api\MyPostController;
 use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\FavoriteController;
+use App\Http\Controllers\Api\MyPostController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\TagController;
 use Illuminate\Support\Facades\Route;
@@ -57,8 +58,7 @@ Route::middleware('auth:sanctum')->group(function () {
             ->name('api.comments.store');
 
         // Update Comment
-        Route::put(
-            '/comments/{comment}',
+        Route::put('/comments/{comment}',
             [CommentController::class, 'update']
         )->name('api.comments.update');
 
@@ -68,6 +68,27 @@ Route::middleware('auth:sanctum')->group(function () {
             [CommentController::class, 'destroy']
         )->name('api.comments.destroy');
     });
+
+    // Favorites
+    Route::get(
+        '/favorites',
+        [FavoriteController::class, 'index']
+    )->name('api.favorites.index');
+
+    Route::get(
+        '/favorites/{post}',
+        [FavoriteController::class, 'show']
+    )->name('api.favorites.show');
+
+    Route::post(
+        '/favorites/{post}',
+        [FavoriteController::class, 'store']
+    )->name('api.favorites.store');
+
+    Route::delete(
+        '/favorites/{post}',
+        [FavoriteController::class, 'destroy']
+    )->name('api.favorites.destroy');
 });
 
 // Test Route

@@ -80,4 +80,12 @@ class Post extends Model
             PostStatus::Archived->value
         );
     }
+
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'favorites'
+        )->withTimestamps();
+    }
 }
