@@ -16,6 +16,22 @@ export default defineNuxtConfig({
         public: {
             apiBase: ''
         }
+    },
+
+    app: {
+        head: {
+            title: 'Developer Knowledge Base',
+            titleTemplate: '%s | Developer Knowledge Base',
+            htmlAttrs: {
+                lang: 'en'
+            },
+            meta: [
+                {
+                    name: 'description',
+                    content: 'Programming tutorials, code examples and development best practices.'
+                }
+            ]
+        }
     }
 
 })

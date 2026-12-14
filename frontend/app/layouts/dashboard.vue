@@ -1,4 +1,8 @@
 <script setup lang="ts">
+useSeoMeta({
+    robots: 'noindex, nofollow'
+})
+
 const route = useRoute()
 
 const navigation = [
@@ -47,7 +51,6 @@ function isActive(path: string) {
 
                 <!-- Dashboard Sidebar -->
                 <aside>
-
                     <div class="mb-4 px-3">
                         <p class="text-xs font-semibold
                                   uppercase tracking-wider

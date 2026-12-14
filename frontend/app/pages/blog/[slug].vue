@@ -121,8 +121,12 @@ useSeoMeta({
 
                     </div>
 
-                    <div class="flex items-center gap-2
-                                text-sm text-muted">
+                    <BlogFavoriteButton
+                        :key="post.id"
+                        :post-id="post.id"
+                    />
+
+                    <div class="flex items-center gap-2 text-sm text-muted">
 
                         <UIcon name="i-lucide-message-circle" />
 
