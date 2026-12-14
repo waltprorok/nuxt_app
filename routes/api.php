@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MyPostController;
+use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\TagController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,12 @@ Route::get('/posts', [PostController::class, 'index'])->name('api.posts.index');
 Route::get('/posts/{slug}', [PostController::class, 'show'])->name('api.posts.show');
 Route::get('/categories', [CategoryController::class, 'index'])->name('api.categories.index');
 Route::get('/tags', [TagController::class, 'index'])->name('api.tags.index');
+
+// Public Comments
+Route::get(
+    '/posts/{post:slug}/comments',
+    [CommentController::class, 'index']
+)->name('api.comments.index');
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
@@ -40,6 +47,26 @@ Route::middleware('auth:sanctum')->group(function () {
                 'update' => 'api.my-posts.update',
                 'destroy' => 'api.my-posts.destroy',
             ]);
+
+        // Create Comment
+        Route::post(
+            '/posts/{post:slug}/comments',
+            [CommentController::class, 'store']
+        )
+            ->middleware('throttle:10,1')
+            ->name('api.comments.store');
+
+        // Update Comment
+        Route::put(
+            '/comments/{comment}',
+            [CommentController::class, 'update']
+        )->name('api.comments.update');
+
+        // Delete Comment
+        Route::delete(
+            '/comments/{comment}',
+            [CommentController::class, 'destroy']
+        )->name('api.comments.destroy');
     });
 });
 
