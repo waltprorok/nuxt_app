@@ -77,14 +77,14 @@ export const useAuth = () => {
                 baseURL: config.public.apiBase,
                 credentials: 'include',
                 headers: {
-                    'Accept': 'application/json'
+                    Accept: 'application/json'
                 }
             })
         } catch (error: any) {
-            if (error?.response?.status === 401) {
-                user.value = null
-            } else {
-                throw error
+            user.value = null
+
+            if (error?.response?.status !== 401) {
+                console.error('Failed to retrieve authenticated user:', error)
             }
         }
 
