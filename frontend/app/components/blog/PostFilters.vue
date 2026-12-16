@@ -71,9 +71,7 @@ const hasFilters = computed(() => {
 <template>
     <UCard class="mb-8">
 
-        <div class="grid grid-cols-1 md:grid-cols-2
-                    lg:grid-cols-4 gap-4 items-end">
-
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <!-- Search -->
             <UFormField
                 label="Search Articles"
@@ -111,8 +109,7 @@ const hasFilters = computed(() => {
         </div>
 
         <!-- Reset Filters -->
-        <div
-            v-if="hasFilters"
+        <div v-if="hasFilters"
             class="flex justify-end mt-4"
         >
             <UButton

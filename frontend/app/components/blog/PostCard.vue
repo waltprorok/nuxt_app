@@ -107,9 +107,7 @@ function formatDate(date: string | null): string {
 
         <!-- Footer -->
         <template #footer>
-
             <div class="flex items-center justify-between">
-
                 <div class="flex items-center gap-2">
 
                     <UAvatar
@@ -120,20 +118,16 @@ function formatDate(date: string | null): string {
                     <span class="text-sm font-medium">
                         {{ post.author.name }}
                     </span>
-
                 </div>
 
                 <div class="flex items-center gap-1 text-sm text-muted">
-
                     <UIcon name="i-lucide-message-circle" />
 
                     {{ post.comments_count }}
 
                 </div>
-
             </div>
 
         </template>
-
     </UCard>
 </template>

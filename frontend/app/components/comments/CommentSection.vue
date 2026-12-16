@@ -467,8 +467,7 @@ async function handleDelete() {
 
         <!-- Pagination -->
 
-        <div
-            v-if="totalComments > perPage"
+        <div v-if="totalComments > perPage"
             class="flex justify-center"
         >
             <UPagination
